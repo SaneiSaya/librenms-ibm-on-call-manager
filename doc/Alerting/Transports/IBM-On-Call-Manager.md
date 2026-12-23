@@ -7,6 +7,12 @@ The webhook URL has the name `ocm-url`. It is under 'Integrations' in
 the IBM On Call Manager portal, after you select LibreNMS as the
 integration.
 
+Treat the complete webhook URL as a secret. Use HTTPS and do not include
+the URL in logs, screenshots, tickets or source control. The configuration
+field is masked in the UI, but this does not encrypt the database. Delivery
+failures report the HTTP status without including the response body, which
+may contain sensitive data.
+
 IBM On Call Manager uses the webhook to send the name of the alert rule
 and other details. These details are the name or the IP address of the
 system, the name of the alert, the severity, the timestamp, the OS, the
