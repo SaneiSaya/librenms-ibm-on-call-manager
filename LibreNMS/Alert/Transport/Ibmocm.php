@@ -24,6 +24,7 @@
 
 namespace LibreNMS\Alert\Transport;
 
+use Illuminate\Http\Client\ConnectionException;
 use LibreNMS\Alert\Transport;
 use LibreNMS\Exceptions\AlertTransportDeliveryException;
 use LibreNMS\Util\Http;
@@ -36,16 +37,21 @@ class Ibmocm extends Transport
     {
         $url = $this->config['ocm-url'];
 
-        // Send HTTP POST request
-        $res = Http::client()->post($url, $alert_data);
+        // Keep the alert payload and existing webhook URL unchanged. A webhook
+        // URL can include credentials, so never expose connection exceptions.
+        try {
+            $res = Http::client()->post($url, $alert_data);
+        } catch (ConnectionException) {
+            throw new AlertTransportDeliveryException($alert_data, 0, 'Unable to connect to the IBM On Call Manager webhook.');
+        }
 
         // Check if request was successful
         if ($res->successful()) {
             return true;
         }
 
-        // Throw an exception if the request failed
-        throw new AlertTransportDeliveryException($alert_data, $res->status(), $res->body(), '', $alert_data);
+        // Error bodies can echo webhook credentials or alert contents.
+        throw new AlertTransportDeliveryException($alert_data, $res->status(), 'IBM On Call Manager rejected the alert.');
     }
 
     public static function configTemplate(): array
@@ -56,7 +62,7 @@ class Ibmocm extends Transport
                     'title' => 'Webhook URL',
                     'name' => 'ocm-url',
                     'descr' => 'IBM On Call Manager Webhook URL',
-                    'type' => 'text',
+                    'type' => 'password',
                 ],
             ],
             'validation' => [
