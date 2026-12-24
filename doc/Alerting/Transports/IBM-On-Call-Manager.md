@@ -31,9 +31,9 @@ location, and a unique ID.
   "eventSource": {
     "name": "{{ $alert->sysName }}",
     "description": "{{ $alert->sysDescr }}",
-    "displayName": "LibreNMS Alerts - DBAoC",
+    "displayName": "LibreNMS Alerts",
     "type": "server",
-    "sourceID": "LibreNMS-DBAoC"
+    "sourceID": "librenms-example"
   },
   "resourceAffected": {
     "hostname": "{{ $alert->hostname }}",
