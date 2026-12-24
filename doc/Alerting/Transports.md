@@ -357,13 +357,13 @@ Configuration of the LibreNMS IRC-Bot is described [here](https://github.com/lib
 | ------ | ------- |
 | IRC | enabled |
 
-## IBM On Call Manager
-
 ## IBM On Call Manager (OCM)
 
 LibreNMS can integrate with IBM On Call Manager by using a webhook URL you create by adding the LibreNMS integration.
 
 The webhook URL (referred to as `ocm-url`) can be found under 'Integrations' in the IBM On Call Manager portal after selecting LibreNMS as the integration.
+
+Treat the complete webhook URL as a secret. Use HTTPS and do not include the URL in logs, screenshots, tickets or source control. The configuration field is masked in the UI, but this does not encrypt the database. Delivery failures report the HTTP status without including the response body, which may contain sensitive data.
 
 IBM On Call Manager uses the webhook to send the name of the alert rule, along with other relevant details. It will include the name or IP address of the system sending the alert, the name of the alert, the severity, timestamp, OS, location, and a unique ID. 
 
@@ -380,9 +380,9 @@ IBM On Call Manager uses the webhook to send the name of the alert rule, along w
   "eventSource": {
     "name": "{{ $alert->sysName }}",
     "description": "{{ $alert->sysDescr }}",
-    "displayName": "LibreNMS Alerts - DBAoC",
+    "displayName": "LibreNMS Alerts",
     "type": "server",
-    "sourceID": "LibreNMS-DBAoC"
+    "sourceID": "librenms-example"
   },
   "resourceAffected": {
     "hostname": "{{ $alert->hostname }}",
@@ -399,7 +399,7 @@ IBM On Call Manager uses the webhook to send the name of the alert rule, along w
     "uniqueID": "{{ $alert->uid }}"
   }
 }
-
+```
 
 ## JIRA
 
